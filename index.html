@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Grade Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#667eea,#764ba2,#6dd5ed,#2193b0);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+}
+
+.container{
+width:450px;
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+text-align:center;
+color:white;
+animation:fadeIn 1s ease;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#ff6b81;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.result{
+display:none;
+margin-top:20px;
+padding:20px;
+border-radius:15px;
+background:rgba(255,255,255,0.25);
+animation:zoom .5s ease;
+}
+
+.grade{
+font-size:40px;
+font-weight:bold;
+margin-top:10px;
+}
+
+@keyframes zoom{
+from{
+transform:scale(0);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes bgMove{
+0%{
+background-position:0% 50%;
+}
+50%{
+background-position:100% 50%;
+}
+100%{
+background-position:0% 50%;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎓 Grade Calculator</h1>
+
+<input type="number" id="s1" placeholder="Subject 1 Marks">
+<input type="number" id="s2" placeholder="Subject 2 Marks">
+<input type="number" id="s3" placeholder="Subject 3 Marks">
+<input type="number" id="s4" placeholder="Subject 4 Marks">
+<input type="number" id="s5" placeholder="Subject 5 Marks">
+
+<button onclick="calculateGrade()">
+Calculate Grade
+</button>
+
+<button onclick="window.print()">
+🖨 Print Result
+</button>
+
+<div class="result" id="result">
+
+<h2 id="total"></h2>
+
+<h2 id="average"></h2>
+
+<div class="grade" id="grade"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function calculateGrade(){
+
+let m1=Number(document.getElementById("s1").value);
+let m2=Number(document.getElementById("s2").value);
+let m3=Number(document.getElementById("s3").value);
+let m4=Number(document.getElementById("s4").value);
+let m5=Number(document.getElementById("s5").value);
+
+let total=m1+m2+m3+m4+m5;
+
+let avg=total/5;
+
+let grade;
+let emoji;
+
+if(avg>=90){
+grade="A";
+emoji="🏆";
+alert("🎉 Excellent Performance!");
+}
+else if(avg>=75){
+grade="B";
+emoji="🥈";
+}
+else if(avg>=50){
+grade="C";
+emoji="📚";
+}
+else{
+grade="F";
+emoji="❌";
+}
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("total").innerHTML=
+"📊 Total Marks : "+total;
+
+document.getElementById("average").innerHTML=
+"📈 Average : "+avg.toFixed(2);
+
+document.getElementById("grade").innerHTML=
+emoji+" Grade : "+grade;
+
+}
+</script>
+
+</body>
+</html>
